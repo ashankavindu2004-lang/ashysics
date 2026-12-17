@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses &amp; Curriculum — Ashysics Physics Studio</title>
+  <meta name="description" content="Structured physics courses across Classical Mechanics, Electromagnetism, Optics, Quantum Mechanics, and Competitive Exam Preparation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { cosmos: '#060b18' } } } };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-cosmos text-slate-100 antialiased">
+  <div class="spectrum-line w-full"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060b18]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="group flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-400 transition group-hover:border-amber-400/50 group-hover:text-amber-300">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl font-bold tracking-tight text-white">Ash<span class="text-sky-400">ysics</span></span>
+          <p class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-slate-400">Physics Studio</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Home</a>
+        <a href="courses.html" class="nav-link active text-sm font-medium text-white">Courses</a>
+        <a href="simulations.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Interactive Lab</a>
+        <a href="about.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Teaching Method</a>
+        <a href="contact.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Contact</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="contact.html" class="rounded-lg bg-gradient-to-r from-sky-400 to-cyan-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-110">
+          Enroll / Inquire
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-300 hover:text-white md:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#080f21] px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60">Home</a>
+        <a href="courses.html" class="rounded-lg bg-sky-500/15 px-3 py-2 text-sm font-semibold text-sky-300">Courses</a>
+        <a href="simulations.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60">Interactive Lab</a>
+        <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60">Teaching Method</a>
+        <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="physics-grid-bg border-b border-slate-800/80 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-sky-400">Structured Tracks &amp; Syllabi</p>
+        <h1 class="mt-2 font-display text-4xl font-bold text-white sm:text-5xl">
+          Physics Courses Built for <span class="text-spectrum">Deep Clarity</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-base text-slate-300">
+          Filter by branch or search any topic—each course pairs live derivations, interactive simulations, and tiered problem sets. Click any module to inspect its weekly syllabus.
+        </p>
+
+        <!-- Interactive Filter Bar -->
+        <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" class="rounded-lg border border-sky-400 bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 transition">All Modules</button>
+            <button data-filter="mechanics" class="rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50">Mechanics</button>
+            <button data-filter="em" class="rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50">Electromagnetism</button>
+            <button data-filter="optics" class="rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50">Waves &amp; Optics</button>
+            <button data-filter="quantum" class="rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50">Quantum &amp; Modern</button>
+            <button data-filter="olympiad" class="rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50">Exam &amp; Olympiad</button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <input id="course-search" type="search" placeholder="Search topic (e.g. Maxwell, torque)..." class="w-full rounded-xl border border-slate-700 bg-slate-900/80 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
+            <svg class="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Grid -->
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- Course 1 -->
+        <article data-category="mechanics" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/mechanics-lab.jpg" alt="Pendulum and brass mechanics lab bench" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300 border border-sky-400/30">PHY-101</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-amber-400 font-mono-tech">
+              <span>FOUNDATIONAL &bull; 10 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">Classical Mechanics &amp; Rotational Dynamics</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              Master vectors, Newtonian kinematics, energy conservation, momentum, torque, angular momentum, and coupled oscillators.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-101 &bull; Classical Mechanics"
+                data-title="Classical Mechanics &amp; Rotational Dynamics"
+                data-summary="A rigorous 10-week journey building physical intuition from projectile motion to rigid-body precession."
+                data-topics="Kinematics &amp; Coordinate Geometry|Newton’s Laws &amp; Constraint Forces|Work-Energy Theorem &amp; Potential Wells|Center of Mass &amp; Collisions|Rotational Inertia &amp; Torque|Angular Momentum &amp; Gyroscopes|Simple Harmonic &amp; Damped Motion|Gravitation &amp; Kepler’s Orbits"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="contact.html" class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25">Join Cohort</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Course 2 -->
+        <article data-category="em" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/teaching-chalkboard.jpg" alt="Electromagnetism equations on chalkboard with lenses" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-amber-300 border border-amber-400/30">PHY-202</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-sky-400 font-mono-tech">
+              <span>INTERMEDIATE &bull; 12 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">Electricity, Magnetism &amp; Maxwell’s Fields</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              Visualize electric flux, Gauss’s symmetry tricks, RC/RLC circuits, Biot-Savart currents, Faraday induction, and electromagnetic waves.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-202 &bull; Electromagnetism"
+                data-title="Electricity, Magnetism &amp; Maxwell’s Fields"
+                data-summary="Turn vector calculus and field lines into intuitive tools for solving circuits and electromagnetic waves."
+                data-topics="Coulomb Field &amp; Superposition|Gauss’s Law via Symmetry|Electrostatic Potential &amp; Capacitors|Steady Currents &amp; Kirchhoff Networks|Magnetic Lorentz Forces &amp; Cyclotrons|Ampère’s Law &amp; Solenoids|Faraday Induction &amp; Lenz’s Law|Maxwell’s Equations &amp; EM Wave Speed"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="contact.html" class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25">Join Cohort</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Course 3 -->
+        <article data-category="optics" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/hero-optics.jpg" alt="Optical glass prism splitting light spectrum" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-cyan-300 border border-cyan-400/30">PHY-205</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-amber-400 font-mono-tech">
+              <span>LAB-DRIVEN &bull; 8 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">Waves, Acoustics &amp; Physical Optics</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              Standing waves, Doppler shifts, Fermat’s principle, Young’s double-slit interference, diffraction gratings, and polarization.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-205 &bull; Waves &amp; Optics"
+                data-title="Waves, Acoustics &amp; Physical Optics"
+                data-summary="Connect geometric ray optics with the wave nature of light through live interactive interference labs."
+                data-topics="Wave Equation &amp; Phase Velocity|Standing Waves &amp; Acoustic Resonance|Reflection, Refraction &amp; Fermat’s Principle|Thin Lenses &amp; Optical Instruments|Young’s Double-Slit Interference|Thin-Film Colors &amp; Interferometry|Single-Slit &amp; Grating Diffraction|Polarization &amp; Brewster’s Angle"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="simulations.html" class="rounded-lg bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-400/25">Try Wave Lab</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Course 4 -->
+        <article data-category="quantum" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/quantum-cosmos.jpg" alt="Quantum atomic orbitals and cosmic resonance" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-indigo-300 border border-indigo-400/30">PHY-301</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-indigo-400 font-mono-tech">
+              <span>MODERN &bull; 10 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">Quantum Mechanics &amp; Relativity</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              Lorentz spacetime diagrams, photoelectric quanta, de Broglie matter waves, particle-in-a-box eigenfunctions, and nuclear physics.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-301 &bull; Quantum &amp; Relativity"
+                data-title="Quantum Mechanics &amp; Relativity"
+                data-summary="Bridge classical intuition and modern 20th-century physics with clear mathematical derivations."
+                data-topics="Michelson-Morley &amp; Time Dilation|Lorentz Transforms &amp; Spacetime Intervals|Relativistic Energy-Momentum|Blackbody Radiation &amp; Photoelectric Effect|de Broglie Waves &amp; Uncertainty Principle|1D Schrödinger Equation &amp; Tunneling|Hydrogen Atom Orbitals &amp; Spectra|Radioactivity &amp; Nuclear Binding Energy"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="contact.html" class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25">Join Cohort</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Course 5 -->
+        <article data-category="olympiad" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/teaching-chalkboard.jpg" alt="Advanced problem solving chalkboard studio" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-amber-300 border border-amber-400/30">PHY-410</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-amber-400 font-mono-tech">
+              <span>COMPETITIVE &bull; 14 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">AP Physics C, JEE &amp; Olympiad Intensive</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              High-speed calculus-based problem solving, symmetry shortcuts, dimensional analysis, and timed mock diagnostics.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-410 &bull; Exam &amp; Olympiad"
+                data-title="AP Physics C, JEE &amp; Olympiad Intensive"
+                data-summary="Sharpen analytical speed and multi-concept synthesis under real exam conditions."
+                data-topics="Dimensional &amp; Scaling Analysis|Non-Inertial Frames &amp; Pseudo Forces|Variable Mass &amp; Fluid Dynamics|Equipotential &amp; Method of Images|Complex Impedance &amp; Transient Circuits|Thermodynamic Cycles &amp; Heat Engines|Experimental Error Propagation Labs|Full-Length Timed Mock Reviews"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="contact.html" class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25">Book Eval</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Course 6 -->
+        <article data-category="mechanics" class="lab-card flex flex-col overflow-hidden rounded-2xl">
+          <div class="img-zoom-wrap relative h-44 overflow-hidden">
+            <img src="assets/images/mechanics-lab.jpg" alt="Thermodynamics and mechanics apparatus" class="h-full w-full object-cover" />
+            <span class="absolute right-3 top-3 rounded-md bg-slate-950/85 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300 border border-sky-400/30">PHY-108</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-sky-400 font-mono-tech">
+              <span>THERMAL &amp; FLUIDS &bull; 8 WEEKS</span>
+            </div>
+            <h2 class="mt-2 font-display text-xl font-bold text-white">Fluids, Kinetic Theory &amp; Thermodynamics</h2>
+            <p class="mt-2 flex-1 text-sm text-slate-300">
+              Hydrostatic pressure, Bernoulli streamlines, ideal gas kinetic distributions, Carnot efficiency, and the arrow of entropy.
+            </p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <button data-syllabus-btn
+                data-code="PHY-108 &bull; Thermal &amp; Fluids"
+                data-title="Fluids, Kinetic Theory &amp; Thermodynamics"
+                data-summary="Connect microscopic molecular motion with macroscopic pressure, heat engines, and entropy."
+                data-topics="Buoyancy &amp; Fluid Statics|Continuity &amp; Bernoulli Equation|Viscosity &amp; Surface Tension|Thermal Expansion &amp; Calorimetry|Maxwell-Boltzmann Speeds|First Law &amp; PV Processes|Carnot Engines &amp; Second Law|Statistical Entropy &amp; Microstates"
+                class="text-xs font-bold text-sky-400 hover:text-sky-300">
+                Inspect Syllabus &rarr;
+              </button>
+              <a href="contact.html" class="rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25">Join Cohort</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="courses-empty" class="hidden mt-12 rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center">
+        <p class="font-display text-lg font-semibold text-white">No physics modules matched your filter.</p>
+        <p class="mt-1 text-sm text-slate-400">Try clearing the search query or selecting “All Modules”.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Syllabus Preview Modal -->
+  <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-2xl border border-sky-400/30 bg-[#0b132b] p-6 shadow-2xl sm:p-8">
+      <button id="close-syllabus-modal" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-slate-700 p-1.5 text-slate-400 hover:text-white">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <p id="modal-course-code" class="font-mono-tech text-xs uppercase tracking-widest text-amber-400">PHY-101</p>
+      <h3 id="modal-course-title" class="mt-1 font-display text-2xl font-bold text-white">Course Syllabus</h3>
+      <p id="modal-course-summary" class="mt-2 text-sm text-slate-300"></p>
+      <div class="mt-5 border-t border-slate-800 pt-4">
+        <h4 class="font-mono-tech text-xs uppercase tracking-wider text-sky-400">Weekly Topic Breakdown</h4>
+        <ul id="modal-topics-list" class="mt-3 space-y-2.5 max-h-64 overflow-y-auto pr-2"></ul>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <a href="contact.html" class="rounded-xl bg-sky-400 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-sky-300">Book Trial for This Track</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800/80 bg-[#040812] py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>&copy; 2026 Ashysics Physics Studio. All rights reserved.</p>
+      <div class="flex gap-6 text-slate-400">
+        <a href="index.html" class="hover:text-sky-400">Home</a>
+        <a href="simulations.html" class="hover:text-sky-400">Interactive Lab</a>
+        <a href="about.html" class="hover:text-sky-400">Method</a>
+        <a href="contact.html" class="hover:text-sky-400">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

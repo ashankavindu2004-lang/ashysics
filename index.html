@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashysics — Conceptual Physics Teaching &amp; Interactive Mentorship</title>
+  <meta name="description" content="Explore physics through intuition, visual experiments, and mathematical rigor. Multi-page physics teaching portal covering Mechanics, Electromagnetism, Optics, and Quantum Physics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmos: '#060b18',
+            slateLab: '#0d162c',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-cosmos text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Spectrum Accent -->
+  <div class="spectrum-line w-full"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060b18]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="group flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-400 shadow-inner transition group-hover:border-amber-400/50 group-hover:text-amber-300">
+          <!-- Custom SVG Atom / Orbital Crest -->
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl font-bold tracking-tight text-white">Ash<span class="text-sky-400">ysics</span></span>
+          <p class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-slate-400">Physics Studio</p>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active text-sm font-medium text-white">Home</a>
+        <a href="courses.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Courses</a>
+        <a href="simulations.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Interactive Lab</a>
+        <a href="about.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Teaching Method</a>
+        <a href="contact.html" class="nav-link text-sm font-medium text-slate-300 hover:text-white">Contact</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="simulations.html" class="rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300">
+          Try Wave Lab
+        </a>
+        <a href="contact.html" class="rounded-lg bg-gradient-to-r from-sky-400 to-cyan-300 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-110">
+          Book Trial Lesson
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-300 hover:text-white md:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#080f21] px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="index.html" class="rounded-lg bg-sky-500/15 px-3 py-2 text-sm font-semibold text-sky-300">Home</a>
+        <a href="courses.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Courses</a>
+        <a href="simulations.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Interactive Lab</a>
+        <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Teaching Method</a>
+        <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Contact</a>
+        <a href="contact.html" class="mt-2 rounded-lg bg-sky-400 px-4 py-2.5 text-center text-sm font-bold text-slate-950">Book Trial Lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden physics-grid-bg border-b border-slate-800/70">
+      <!-- Ambient Radial Glows -->
+      <div class="pointer-events-none absolute -left-32 -top-24 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-sky-300">
+            <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-mono-tech">PHYSICS MENTORSHIP &bull; VISUAL DISCOVERY</span>
+          </div>
+
+          <h1 class="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            See the <span class="text-spectrum">Laws of Nature</span> Come Alive.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Welcome to <strong class="text-white">Ashysics</strong> — where abstract equations turn into vivid physical intuition. From Newtonian mechanics and Maxwell’s fields to wave optics and quantum phenomena, every lesson blends first-principles rigor with interactive visual experiments.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="courses.html" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-sky-500/20 transition hover:-translate-y-0.5 hover:brightness-110">
+              Explore Curriculum
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="simulations.html" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">
+              <svg class="h-4 w-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Launch Interactive Lab
+            </a>
+          </div>
+
+          <!-- Key Equation & Metrics Strip -->
+          <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-800/80 pt-7">
+            <div>
+              <p class="font-display text-2xl font-bold text-white sm:text-3xl">1,200+</p>
+              <p class="text-xs text-slate-400">Students Mentored</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-bold text-sky-400 sm:text-3xl">96%</p>
+              <p class="text-xs text-slate-400">Top-Tier Exam Distinctions</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-bold text-amber-400 sm:text-3xl">5 Tracks</p>
+              <p class="text-xs text-slate-400">High School to Olympiad</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl border border-sky-400/25 bg-slate-900/60 p-2.5 shadow-2xl glow-cyan">
+            <div class="img-zoom-wrap relative overflow-hidden rounded-xl">
+              <img src="assets/images/hero-optics.jpg" alt="Glass prism dispersing light beams across a physics laboratory bench" class="h-[340px] w-full object-cover sm:h-[430px]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060b18] via-transparent to-transparent opacity-80"></div>
+            </div>
+
+            <!-- Floating Equation Telemetry Card -->
+            <div class="animate-float-slow absolute -bottom-5 left-5 right-5 rounded-xl border border-slate-700/80 bg-[#0b132b]/95 p-4 backdrop-blur-md sm:left-6 sm:right-auto sm:w-80">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">Optics &amp; Wavefronts</span>
+                <span class="rounded bg-sky-500/15 px-2 py-0.5 font-mono-tech text-[10px] text-sky-300">n₁ sin θ₁ = n₂ sin θ₂</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                Guided dispersion &amp; interference demonstrations built into every live lecture.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Standing Wave Strip -->
+      <div class="relative mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-xl border border-slate-800/80 bg-[#081024]/80 p-3">
+          <div class="mb-1 flex items-center justify-between px-2">
+            <span class="font-mono-tech text-[11px] text-sky-400">LIVE SUPERPOSITION &bull; y(x,t) = A₁ sin(k₁x - ω₁t) + A₂ sin(k₂x + ω₂t)</span>
+            <a href="simulations.html" class="font-mono-tech text-[11px] text-amber-300 hover:underline">Open Full Simulator &rarr;</a>
+          </div>
+          <div class="h-20 w-full">
+            <canvas id="hero-wave-canvas" class="h-full w-full"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Physics Teaching Pillars -->
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal-up max-w-2xl">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-sky-400">Why Students Thrive Here</p>
+        <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+          Three Pillars of Deep Physical Understanding
+        </h2>
+        <p class="mt-3 text-slate-400">
+          Memorizing formulas breaks down the moment a problem changes context. Our teaching framework trains you to derive, visualize, and verify every principle.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="reveal-up lab-card rounded-2xl p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold text-white">First-Principles Intuition</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Before touching algebra, we build crisp mental models using thought experiments, free-body geometry, and limiting-case sanity checks.
+          </p>
+        </article>
+
+        <article class="reveal-up lab-card rounded-2xl p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold text-white">Bench &amp; Canvas Labs</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Every concept is paired with tactile apparatus demos—pendulums, solenoids, diffraction gratings—and interactive browser simulations.
+          </p>
+        </article>
+
+        <article class="reveal-up lab-card rounded-2xl p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/10 text-indigo-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold text-white">Structured Problem Mastery</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Guided multi-step problem sets progress cleanly from foundational board exams to AP Physics C, JEE/NEET, and Physics Olympiad challenges.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Showcase Gallery of Physics Domains -->
+    <section class="border-y border-slate-800/80 bg-[#080f21]/80 physics-dot-bg py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-amber-400">Curriculum Domains</p>
+            <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Explore Every Branch of Physics</h2>
+          </div>
+          <a href="courses.html" class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300">
+            View Full Course Catalog &rarr;
+          </a>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-3">
+          <!-- Card 1: Mechanics & E&M -->
+          <div class="reveal-up lab-card overflow-hidden rounded-2xl flex flex-col">
+            <div class="img-zoom-wrap relative h-56 overflow-hidden">
+              <img src="assets/images/mechanics-lab.jpg" alt="Brass pendulum, copper solenoid coils, and iron filings magnetic field apparatus" class="h-full w-full object-cover" />
+              <span class="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono-tech text-[11px] text-sky-300 border border-sky-400/30">Classical &amp; E&amp;M</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-bold text-white">Mechanics &amp; Electromagnetism</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
+                Newtonian dynamics, rotational inertia, Lagrangian intuition, Gauss’s law, Faraday induction, and Maxwell’s unified wave theory.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+                <span class="font-mono-tech text-xs text-slate-400">F = dp/dt &bull; ∇&times;E = -∂B/∂t</span>
+                <a href="courses.html" class="text-xs font-bold text-sky-400 hover:text-sky-300">Syllabi &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Chalkboard Theory & Optics -->
+          <div class="reveal-up lab-card overflow-hidden rounded-2xl flex flex-col">
+            <div class="img-zoom-wrap relative h-56 overflow-hidden">
+              <img src="assets/images/teaching-chalkboard.jpg" alt="Chalkboard with physics equations behind brass gyroscope and glass optics lenses" class="h-full w-full object-cover" />
+              <span class="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono-tech text-[11px] text-amber-300 border border-amber-400/30">Pedagogy &amp; Optics</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-bold text-white">Waves, Optics &amp; Thermodynamics</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
+                Harmonic oscillators, interference fringes, geometric &amp; Fourier optics, entropy, and statistical ensembles taught on chalkboard and bench.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+                <span class="font-mono-tech text-xs text-slate-400">d sin θ = mλ &bull; ΔS &ge; 0</span>
+                <a href="simulations.html" class="text-xs font-bold text-amber-400 hover:text-amber-300">Wave Lab &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Quantum & Astrophysics -->
+          <div class="reveal-up lab-card overflow-hidden rounded-2xl flex flex-col">
+            <div class="img-zoom-wrap relative h-56 overflow-hidden">
+              <img src="assets/images/quantum-cosmos.jpg" alt="Glowing atomic orbital probability clouds and cosmic resonance rings" class="h-full w-full object-cover" />
+              <span class="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono-tech text-[11px] text-indigo-300 border border-indigo-400/30">Modern Physics</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-bold text-white">Quantum &amp; Relativistic Cosmos</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
+                Wave-particle duality, Schrödinger probability densities, atomic spectra, special relativity, and orbital astrophysics.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+                <span class="font-mono-tech text-xs text-slate-400">iℏ ∂ψ/∂t = Ĥψ &bull; E² = (pc)² + (mc²)²</span>
+                <a href="courses.html" class="text-xs font-bold text-indigo-400 hover:text-indigo-300">Explore &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educator Spotlight Preview -->
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 rounded-3xl border border-slate-800 bg-gradient-to-br from-[#0d162c] to-[#070c1a] p-8 sm:p-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-sky-400">Meet Your Physics Mentor</p>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+            Teaching Physics the Way Physicists Actually Think
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            Whether you are preparing for competitive entrance exams, conquering university electromagnetism, or falling in love with physics for the first time, small-group cohorts and 1-on-1 mentorship adapt directly to how you reason.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-400">&#10003;</span>
+              Live annotated chalkboard derivations + custom visual problem sheets
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-400">&#10003;</span>
+              Diagnostic error analysis to fix conceptual blind spots quickly
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-400">&#10003;</span>
+              Weekly office hours &amp; experimental lab design guidance
+            </li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="about.html" class="rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
+              Read Teaching Story
+            </a>
+            <a href="contact.html" class="rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-300">
+              Schedule a Diagnostic Session
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="space-y-4">
+            <blockquote class="rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5">
+              <p class="text-sm italic leading-relaxed text-slate-200">
+                “I used to dread Gauss’s law and rotational dynamics. After six weeks of visual derivations and interactive problem labs, I scored 5/5 on both AP Physics C exams.”
+              </p>
+              <footer class="mt-3 flex items-center justify-between text-xs text-slate-400">
+                <span class="font-semibold text-sky-300">Riya K. — High School Senior</span>
+                <span class="font-mono-tech">AP Physics C</span>
+              </footer>
+            </blockquote>
+            <blockquote class="rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5">
+              <p class="text-sm italic leading-relaxed text-slate-200">
+                “Every lecture connects equations to real apparatus. Seeing interference fringes shift live before deriving d sin θ = mλ made optics effortless.”
+              </p>
+              <footer class="mt-3 flex items-center justify-between text-xs text-slate-400">
+                <span class="font-semibold text-amber-300">Arjun M. — Undergraduate Physics</span>
+                <span class="font-mono-tech">Optics &amp; Waves</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#040812]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <a href="index.html" class="font-display text-xl font-bold text-white">Ash<span class="text-sky-400">ysics</span></a>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+            Dedicated physics education, visual problem-solving, and interactive laboratory mentorship for ambitious learners worldwide.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">Pages</h4>
+          <ul class="mt-3 space-y-2 text-sm text-slate-400">
+            <li><a href="index.html" class="hover:text-sky-400">Home</a></li>
+            <li><a href="courses.html" class="hover:text-sky-400">Courses &amp; Syllabi</a></li>
+            <li><a href="simulations.html" class="hover:text-sky-400">Interactive Lab</a></li>
+            <li><a href="about.html" class="hover:text-sky-400">Teaching Method</a></li>
+            <li><a href="contact.html" class="hover:text-sky-400">Book a Session</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">Constants</h4>
+          <ul class="mt-3 space-y-1.5 font-mono-tech text-xs text-slate-400">
+            <li>c = 2.998 &times; 10⁸ m/s</li>
+            <li>h = 6.626 &times; 10⁻³⁴ J&middot;s</li>
+            <li>G = 6.674 &times; 10⁻¹¹ N&middot;m²/kg²</li>
+            <li>k_B = 1.381 &times; 10⁻²³ J/K</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>&copy; 2026 Ashysics Physics Studio. Crafted with HTML, CSS &amp; Tailwind.</p>
+        <p class="font-mono-tech">Curiosity &rarr; First Principles &rarr; Mastery</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
